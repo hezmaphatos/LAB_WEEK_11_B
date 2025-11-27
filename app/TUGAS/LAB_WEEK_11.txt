@@ -1,0 +1,16 @@
+1. photoInfo =
+    providerFileManager.generatePhotoUri(System.currentTimeMillis())
+photoInfo?.uri?.let { uri ->
+    takePictureLauncher.launch(uri)
+}
+
+
+2. uri adalah path sementara yang mengarah ke file foto/video, yang dimana akan digunakan untuk mengakses file tersebut. Dengan URI saja tidak bisa melihat filenya di gallery.
+
+Relative path akan menjadi path Ketika file sementara yang disimpan, ingin dipindahkan ke gallery supaya bisa dilihat sesuai dengan nama folder yang di refer oleh relative path.
+
+Sehingga flownya
+take picture -> saved to uri path -> move uri file to relative path -> file is accessable in gallery
+
+3. user klik tombol foto dan mengeksekusi function openImageCapture(), kemudian memanggil function generatePhotoUri() untuk membuat file sementara di path android/data dan membuat URI yang merefer ke file sementara tersebut. Kemudian kamera yang dibuka akan memasukkan foto yang di capture ke dalam sebagai file sementara melalui URI yang sudah dibuat. Kemudian mengeksekusi kode providerFileManager.insertImageToStore(photoInfo) untuk memanggil insertToStore() yang entry baru pada MediaStore dengan nama file, MIME type, dan relative path yang mengarah ke nama pictures. Kemudian file sementara yang di refer URI akan di copy ke lokasi mediastore dari relative path dengan IOUtils.copy(inputStream, outputStream)
+. Maka sekarang fotonya Sudah dipindahkan ke mediastore dan bisa dilihat di gallery maupun google photos.
